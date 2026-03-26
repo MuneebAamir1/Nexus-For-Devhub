@@ -1,0 +1,233 @@
+/* ============================================================
+   NEXUS COLLABORATION PLATFORM — Dark Obsidian & Gold Theme
+   Global styles, CSS variables, and base resets
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ── */
+:root {
+  /* Surfaces */
+  --color-base:          #0a0a0f;
+  --color-surface:       #12121a;
+  --color-surface-hover: #1a1a2e;
+  --color-elevated:      #1a1a2e;
+
+  /* Borders */
+  --color-border:        #2a2a3d;
+  --color-border-hover:  #3d3d56;
+
+  /* Text */
+  --color-text-primary:   #f0f0f5;
+  --color-text-secondary: #8b8ba3;
+  --color-text-muted:     #5a5a73;
+
+  /* Gold accent */
+  --color-gold:          #d4a853;
+  --color-gold-hover:    #c49b48;
+  --color-gold-light:    rgba(212, 168, 83, 0.08);
+  --color-gold-glow:     rgba(212, 168, 83, 0.15);
+
+  /* Semantic */
+  --color-success:  #34d399;
+  --color-warning:  #fbbf24;
+  --color-error:    #f87171;
+
+  /* Fonts */
+  --font-sans: 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Base Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-base);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: rgba(212, 168, 83, 0.25);
+  color: #f0f0f5;
+}
+
+::-moz-selection {
+  background-color: rgba(212, 168, 83, 0.25);
+  color: #f0f0f5;
+}
+
+/* ── Dark Scrollbar ── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a3d;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d56;
+  background-clip: content-box;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a3d #0a0a0f;
+}
+
+/* ── Global Link Reset ── */
+a {
+  color: var(--color-gold);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--color-gold-hover);
+}
+
+/* ── Focus Visible ── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Glassmorphism Utilities ── */
+@layer utilities {
+  .glass {
+    background: rgba(18, 18, 26, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-strong {
+    background: rgba(18, 18, 26, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-gold {
+    background: rgba(212, 168, 83, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 168, 83, 0.1);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #d4a853, #f2d994);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow-gold {
+    box-shadow: 0 0 0 1px rgba(212, 168, 83, 0.2), 0 0 15px rgba(212, 168, 83, 0.05);
+  }
+}
+
+/* ── Shimmer Animation ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    rgba(212, 168, 83, 0.06) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+/* ── Docx Preview Overrides (Dark) ── */
+.docx-wrapper {
+  background: var(--color-surface) !important;
+  padding: 1.5rem !important;
+}
+.docx-wrapper > section.docx {
+  background: #1a1a2e !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3) !important;
+  border-radius: 0.75rem !important;
+  padding: 2rem !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* ── React Joyride Overrides (Dark) ── */
+.__floater.__floater--open {
+  z-index: 10000 !important;
+}
+.react-joyride__tooltip {
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-sans) !important;
+}
+.react-joyride__tooltip button[data-action="primary"] {
+  background: linear-gradient(135deg, #d4a853, #b8942e) !important;
+  color: #0a0a0f !important;
+  border-radius: 0.5rem !important;
+  font-weight: 600 !important;
+  border: none !important;
+  padding: 0.5rem 1.25rem !important;
+}
+.react-joyride__tooltip button[data-action="back"] {
+  color: var(--color-text-secondary) !important;
+}
+.react-joyride__tooltip button[data-action="skip"] {
+  color: var(--color-text-muted) !important;
+}
+.react-joyride__spotlight {
+  border-radius: 0.75rem !important;
+}
+
+/* ── Tailwind Animation Classes ── */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

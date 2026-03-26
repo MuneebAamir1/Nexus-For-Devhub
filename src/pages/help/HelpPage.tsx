@@ -1,0 +1,161 @@
+import React from 'react';
+import { Search, Book, MessageCircle, Phone, Mail, ExternalLink } from 'lucide-react';
+import { Card, CardHeader, CardBody } from '../../components/ui/Card';
+import { Input } from '../../components/ui/Input';
+import { Button } from '../../components/ui/Button';
+
+const faqs = [
+  {
+    question: 'How do I connect with investors?',
+    answer: 'You can browse our investor directory and send connection requests. Once an investor accepts, you can start messaging them directly through our platform.'
+  },
+  {
+    question: 'What should I include in my startup profile?',
+    answer: 'Your startup profile should include a compelling pitch, funding needs, team information, market opportunity, and any traction or metrics that demonstrate your progress.'
+  },
+  {
+    question: 'How do I share documents securely?',
+    answer: 'You can upload documents to your secure document vault and selectively share them with connected investors. All documents are encrypted and access-controlled.'
+  },
+  {
+    question: 'What are collaboration requests?',
+    answer: 'Collaboration requests are formal expressions of interest from investors. They indicate that an investor wants to learn more about your startup and potentially discuss investment opportunities.'
+  }
+];
+
+export const HelpPage: React.FC = () => {
+  return (
+    <div className="space-y-6 animate-fade-in">
+      <div>
+        <h1 className="text-2xl font-bold text-[#f0f0f5]">Help & Support</h1>
+        <p className="text-[#8b8ba3]">Find answers to common questions or get in touch with our support team</p>
+      </div>
+      
+      {/* Search */}
+      <div className="max-w-2xl">
+        <Input
+          placeholder="Search help articles..."
+          startAdornment={<Search size={18} />}
+          fullWidth
+        />
+      </div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Quick links */}
+        <Card>
+          <CardBody className="text-center p-6">
+            <div className="inline-flex items-center justify-center w-12 h-12 bg-gold-400/10 rounded-lg mb-4">
+              <Book size={24} className="text-gold-400" />
+            </div>
+            <h2 className="text-lg font-medium text-[#f0f0f5]">Documentation</h2>
+            <p className="text-sm text-[#8b8ba3] mt-2">
+              Browse our detailed documentation and guides
+            </p>
+            <Button
+              variant="outline"
+              className="mt-4"
+              rightIcon={<ExternalLink size={16} />}
+            >
+              View Docs
+            </Button>
+          </CardBody>
+        </Card>
+        
+        <Card>
+          <CardBody className="text-center p-6">
+            <div className="inline-flex items-center justify-center w-12 h-12 bg-gold-400/10 rounded-lg mb-4">
+              <MessageCircle size={24} className="text-gold-400" />
+            </div>
+            <h2 className="text-lg font-medium text-[#f0f0f5]">Live Chat</h2>
+            <p className="text-sm text-[#8b8ba3] mt-2">
+              Chat with our support team in real-time
+            </p>
+            <Button className="mt-4">
+              Start Chat
+            </Button>
+          </CardBody>
+        </Card>
+        
+        <Card>
+          <CardBody className="text-center p-6">
+            <div className="inline-flex items-center justify-center w-12 h-12 bg-gold-400/10 rounded-lg mb-4">
+              <Phone size={24} className="text-gold-400" />
+            </div>
+            <h2 className="text-lg font-medium text-[#f0f0f5]">Contact Us</h2>
+            <p className="text-sm text-[#8b8ba3] mt-2">
+              Get help via email or phone
+            </p>
+            <Button
+              variant="outline"
+              className="mt-4"
+              leftIcon={<Mail size={16} />}
+            >
+              Contact Support
+            </Button>
+          </CardBody>
+        </Card>
+      </div>
+      
+      {/* FAQs */}
+      <Card>
+        <CardHeader>
+          <h2 className="text-lg font-medium text-[#f0f0f5]">Frequently Asked Questions</h2>
+        </CardHeader>
+        <CardBody>
+          <div className="space-y-6">
+            {faqs.map((faq, index) => (
+              <div key={index} className="border-b border-[#2a2a3d] last:border-0 pb-6 last:pb-0">
+                <h3 className="text-base font-medium text-[#f0f0f5] mb-2">
+                  {faq.question}
+                </h3>
+                <p className="text-[#8b8ba3]">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </CardBody>
+      </Card>
+      
+      {/* Contact form */}
+      <Card>
+        <CardHeader>
+          <h2 className="text-lg font-medium text-[#f0f0f5]">Still need help?</h2>
+        </CardHeader>
+        <CardBody>
+          <form className="space-y-6 max-w-2xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Input
+                label="Name"
+                placeholder="Your name"
+              />
+              
+              <Input
+                label="Email"
+                type="email"
+                placeholder="your@email.com"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-[#d0d0dd] mb-1">
+                Message
+              </label>
+              <textarea
+                className="w-full rounded-md border-[#3d3d56] shadow-card-dark focus:border-primary-500 focus:ring-primary-500"
+                rows={4}
+                placeholder="How can we help you?"
+              ></textarea>
+            </div>
+            
+            <div>
+              <Button>
+                Send Message
+              </Button>
+            </div>
+          </form>
+        </CardBody>
+      </Card>
+    </div>
+  );
+};

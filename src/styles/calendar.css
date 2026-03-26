@@ -1,0 +1,117 @@
+/* ============================================================
+   Calendar Styles — Dark Obsidian & Gold Theme
+   Custom styles for react-calendar
+   ============================================================ */
+
+.react-calendar {
+  width: 100%;
+  border: none;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  background: transparent;
+}
+
+.react-calendar__navigation {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.react-calendar__navigation button {
+  min-width: 36px;
+  background: none;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f0f0f5;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.react-calendar__navigation button:hover {
+  background-color: #1a1a2e;
+  color: #d4a853;
+}
+
+.react-calendar__navigation button:disabled {
+  color: #3d3d56;
+}
+
+.react-calendar__month-view__weekdays {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #5a5a73;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.react-calendar__month-view__weekdays__weekday {
+  padding: 0.5rem 0;
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+.react-calendar__tile {
+  position: relative;
+  padding: 0.625rem 0.25rem;
+  background: none;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: #d0d0dd;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.react-calendar__tile:hover {
+  background-color: rgba(212, 168, 83, 0.08);
+  color: #d4a853;
+}
+
+.react-calendar__tile--now {
+  background-color: rgba(212, 168, 83, 0.1) !important;
+  color: #d4a853;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px rgba(212, 168, 83, 0.3);
+}
+
+.react-calendar__tile--active {
+  background-color: #d4a853 !important;
+  color: #0a0a0f !important;
+  font-weight: 600;
+}
+
+.react-calendar__tile--active:hover {
+  background-color: #c49b48 !important;
+}
+
+.react-calendar__tile--hasActive {
+  background-color: rgba(212, 168, 83, 0.08);
+}
+
+.react-calendar__month-view__days__day--neighboringMonth {
+  color: #2a2a3d;
+}
+
+/* Dot indicator for days with meetings */
+.meeting-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin: 2px auto 0;
+}
+
+.meeting-dot--confirmed {
+  background-color: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.4);
+}
+
+.meeting-dot--pending {
+  background-color: #fbbf24;
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.4);
+}
